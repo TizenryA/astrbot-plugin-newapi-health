@@ -519,59 +519,59 @@ class NewAPIHealth(Star):
     # 传统命令
     # ═══════════════════════════════════════════════════════════
 
-    @filter.command("nhealth", alias={"模型健康", "健康报告"})
+    @filter.command("niko_nhealth", alias={"模型健康", "健康报告"})
     async def cmd_health(self, event: AstrMessageEvent, hours: int = 0):
-        '''查看模型健康报告: nhealth [小时数]'''
+        '''查看模型健康报告: niko_nhealth [小时数]'''
         h = hours if hours > 0 else self.perf_hours
         yield event.plain_result(self._build_health_report(h))
 
-    @filter.command("nrank", alias={"排行榜", "使用排行"})
+    @filter.command("niko_nrank", alias={"排行榜", "使用排行"})
     async def cmd_rank(self, event: AstrMessageEvent, period: str = "", top_n: int = 0):
-        '''查看使用排行榜: nrank [today|week|month|year] [条数]'''
+        '''查看使用排行榜: niko_nrank [today|week|month|year] [条数]'''
         yield event.plain_result(self._build_ranking_report(period, top_n))
 
-    @filter.command("nchannel", alias={"渠道状态", "渠道健康"})
+    @filter.command("niko_nchannel", alias={"渠道状态", "渠道健康"})
     async def cmd_channel(self, event: AstrMessageEvent, page: int = 1):
-        '''查看渠道健康: nchannel [页码]'''
+        '''查看渠道健康: niko_nchannel [页码]'''
         yield event.plain_result(self._build_channel_report(page))
 
-    @filter.command("nstat", alias={"日志统计", "消费统计"})
+    @filter.command("niko_nstat", alias={"日志统计", "消费统计"})
     async def cmd_stat(self, event: AstrMessageEvent, hours: int = 24):
-        '''查看日志统计: nstat [小时数]'''
+        '''查看日志统计: niko_nstat [小时数]'''
         yield event.plain_result(self._build_logstat_report(hours))
 
-    @filter.command("nmodel", alias={"模型详情", "查模型"})
+    @filter.command("niko_nmodel", alias={"模型详情", "查模型"})
     async def cmd_model_detail(self, event: AstrMessageEvent, model_name: str = "", hours: int = 0):
-        '''查看单个模型详情: nmodel <模型名> [小时数]'''
+        '''查看单个模型详情: niko_nmodel <模型名> [小时数]'''
         if not model_name:
-            yield event.plain_result("用法: nmodel <模型名> [小时数]\n示例: nmodel DeepSeek-V3.2")
+            yield event.plain_result("用法: niko_nmodel <模型名> [小时数]\n示例: niko_nmodel DeepSeek-V3.2")
             return
         h = hours if hours > 0 else self.perf_hours
         yield event.plain_result(self._build_model_detail(model_name, h))
 
-    @filter.command("nbrief", alias={"简报", "站子简报"})
+    @filter.command("niko_nbrief", alias={"简报", "站子简报"})
     async def cmd_brief(self, event: AstrMessageEvent):
         '''查看全站健康简报'''
         yield event.plain_result(self._build_full_briefing())
 
-    @filter.command("nstatus", alias={"系统状态", "站子状态"})
+    @filter.command("niko_nstatus", alias={"系统状态", "站子状态"})
     async def cmd_status(self, event: AstrMessageEvent):
         '''查看系统状态'''
         yield event.plain_result(self._build_system_report())
 
-    @filter.command("nhealth_help", alias={"健康帮助", "nh帮助"})
+    @filter.command("niko_nhelp", alias={"健康帮助", "nh帮助"})
     async def cmd_help(self, event: AstrMessageEvent):
         lines = [
             "🔧 NewAPI 健康与排行榜 v1.0.0",
             "━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
             "📡 命令列表:",
-            "  nbrief — 全站健康简报",
-            "  nstatus — 系统状态",
-            "  nhealth [小时] — 模型健康报告",
-            "  nmodel <模型名> [小时] — 单模型详情",
-            "  nrank [today|week|month|year] [N] — 使用排行榜",
-            "  nchannel [页码] — 渠道健康",
-            "  nstat [小时] — 日志统计(消费/RPM/TPM)",
+            "  niko_nbrief — 全站健康简报",
+            "  niko_nstatus — 系统状态",
+            "  niko_nhealth [小时] — 模型健康报告",
+            "  niko_nmodel <模型名> [小时] — 单模型详情",
+            "  niko_nrank [today|week|month|year] [N] — 使用排行榜",
+            "  niko_nchannel [页码] — 渠道健康",
+            "  niko_nstat [小时] — 日志统计(消费/RPM/TPM)",
             "━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
             "🤖 LLM 工具:",
             "  对 AI 说自然语言即可调用:",
