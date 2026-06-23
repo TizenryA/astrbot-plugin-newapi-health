@@ -55,7 +55,18 @@ class NewAPIHealth(Star):
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         }
 
+    def _check_config(self) -> str:
+        """检查必需配置是否已填写，返回错误信息或空字符串"""
+        if not self.base_url:
+            return "❌ 未配置 base_url，请在插件设置中填写 NewAPI 地址（如 https://tizenry.xyz）"
+        if not self.admin_token:
+            return "❌ 未配置 admin_token，请在插件设置中填写管理员 API Token（sk-xxx）"
+        return ""
+
     def _get(self, path: str) -> Dict[str, Any]:
+        err = self._check_config()
+        if err:
+            return {"success": False, "message": err}
         url = f"{self.base_url}{path}"
         req = Request(url=url, method="GET")
         for k, v in self._headers().items():
