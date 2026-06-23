@@ -1,0 +1,7 @@
+name: astrbot_plugin_newapi_health
+display_name: NewAPI 模型健康与排行榜
+desc: "查看模型健康度（成功率/延迟/TPS）、使用排行榜、渠道状态，支持 LLM 自然语言转述"
+version: 1.0.0
+author: 渡鸦
+astrbot_version: ">=4.16.0"
+repo: https://github.com/TizenryA/astrbot-plugin-newapi-health

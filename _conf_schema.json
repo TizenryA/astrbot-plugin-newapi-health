@@ -1,0 +1,62 @@
+{
+    "base_url": {
+        "description": "NewAPI 地址",
+        "type": "text",
+        "hint": "例如：https://your-newapi-domain.com，不要带末尾斜杠",
+        "default": ""
+    },
+    "admin_token": {
+        "description": "管理员 API Token",
+        "type": "text",
+        "hint": "管理员账号下的 sk-xxx 密钥（用于调用管理 API 和 rankings）",
+        "default": ""
+    },
+    "admin_user_id": {
+        "description": "管理员用户 ID",
+        "type": "int",
+        "hint": "Token 所属用户的 ID，通常为 1",
+        "default": 1
+    },
+    "quota_per_usd": {
+        "description": "额度换算比例",
+        "type": "int",
+        "hint": "多少额度 = 1 美元，默认 500000",
+        "default": 500000
+    },
+    "request_timeout": {
+        "description": "请求超时（秒）",
+        "type": "int",
+        "hint": "HTTP 请求超时时间",
+        "default": 15
+    },
+    "min_success_rate": {
+        "description": "健康阈值：最低成功率（%）",
+        "type": "int",
+        "hint": "低于此值的模型标记为异常，默认 80",
+        "default": 80
+    },
+    "max_latency_ms": {
+        "description": "健康阈值：最大延迟（毫秒）",
+        "type": "int",
+        "hint": "超过此值的模型标记为延迟异常，默认 60000（60秒）",
+        "default": 60000
+    },
+    "ranking_top_n": {
+        "description": "排行榜显示条数",
+        "type": "int",
+        "hint": "排行榜默认显示前 N 名，默认 10",
+        "default": 10
+    },
+    "ranking_default_period": {
+        "description": "排行榜默认时间段",
+        "type": "text",
+        "hint": "today / week / month / year，默认 week",
+        "default": "week"
+    },
+    "perf_metrics_hours": {
+        "description": "健康数据统计时间窗口（小时）",
+        "type": "int",
+        "hint": "perf-metrics 统计最近多少小时的数据，默认 24",
+        "default": 24
+    }
+}
